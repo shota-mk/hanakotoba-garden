@@ -25,7 +25,8 @@
 - 原稿の置き場所：`shota-mk/hanakotoba-garden` の `aeo-articles/`
   - 自分のフォルダ：`aeo-articles/{{フォルダ名}}/`（例：`aeo-articles/murakami/` と同じ構成）
   - push してよいのは、セッションで指定されたブランチだけです。ほかのブランチには push しません。
-- チェックツールの置き場所：`Tainen/claude-code`（読み取りのみ。push しない）
+- チェックツールの置き場所：`Tainen/claude-code` のブランチ `claude/aeo-article-recruitment-events-7axx71`（読み取りのみ。push しない）
+  - **main にはツールも既存記事もありません。** `git fetch origin claude/aeo-article-recruitment-events-7axx71` で取ってきて使います。
   - 記事チェッカー：`node tools/article/check-article.mjs <原稿.html> --target 3300`
   - ドキュメント用 HTML の生成：`node tools/article/make-doc-html.mjs No.xxx --branch x --out <出力.html>`
     - このツールは `content/articles/out/No.xxx_article.html` を読むので、原稿をそこにコピーしてから使います。
@@ -41,7 +42,12 @@
 
 ### 図とドキュメントの仕上げツール（自分用に直す点）
 - `make-murakami-doc.py` は「村上作」と `murakami/charts/` の URL が書かれています。自分用にコピーして、シリーズ名と図の URL を自分のフォルダに合わせてください。
-- 図の URL は GitHub の公開 URL（raw.githubusercontent.com）です。**図の PNG を push してから**ドキュメントを作ります。
+- 図の URL は GitHub の公開 URL（raw.githubusercontent.com）です。URL の中のブランチ名は、自分が push するブランチに合わせます。**図の PNG を push してから**ドキュメントを作ります。
+
+### 始める前に、メンバー本人がそろえるもの（Claude ではできません）
+- **Google Drive**：共有ドライブ「株式会社VOCO」のメンバーになっていること（追加は共有ドライブの管理者が行います）。claude.ai の設定で Google Drive のコネクタを、自分の VOCO の Google アカウントでつないでおくこと。
+- **GitHub**：`shota-mk/hanakotoba-garden` に push できる権限（リポジトリの持ち主からコラボレーターに招待してもらう）と、`Tainen/claude-code` を読める権限。claude.ai で GitHub をつなぎ、Claude の GitHub アプリが入っていること。
+- 権限がなくて止まったら、Claude は無理に回り道をせず、何が足りないかを報告します。
 
 ---
 
