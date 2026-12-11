@@ -27,7 +27,7 @@ if not m: sys.exit('先頭のメタ情報コメント <!-- --> がありませ�
 meta = [l.strip() for l in m.group(1).strip().split('\n') if l.strip()]
 title = next((l.split('：', 1)[1] for l in meta if l.startswith('タイトル') and '：' in l), meta[0])
 body = re.sub(r'<!--[\s\S]*?-->\s*', '', m.group(2))
-prompts = {int(x.group(1)): x.group(2) for l in meta for x in [re.match(r'画像プロンプト(\d)：(.*)', l)] if x}
+prompts = {int(x.group(1)): x.group(2).rstrip('。') + '。' for l in meta for x in [re.match(r'画像プロンプト(\d)：(.*)', l)] if x}
 
 # ---------- チェック ----------
 txt = lambda s: H.unescape(re.sub(r'<[^>]+>', '', s)).strip()
